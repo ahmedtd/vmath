@@ -2,6 +2,7 @@ package fmat33
 
 import (
 	"github.com/ahmedtd/vmath/fvec2"
+	"github.com/ahmedtd/vmath/fvec3"
 
 	"github.com/barnex/fmath"
 )
@@ -183,5 +184,14 @@ func Orthonormalize(m T) T {
 		u1x, u2x, u3x,
 		u1y, u2y, u3y,
 		u1z, u2z, u3z,
+	}
+}
+
+// MulMV computes a*b.
+func MulMV(a T, b fvec3.T) fvec3.T {
+	return fvec3.T{
+		a[0]*b[0] + a[1]*b[1] + a[2]*b[2],
+		a[3]*b[0] + a[4]*b[1] + a[5]*b[2],
+		a[6]*b[0] + a[7]*b[1] + a[8]*b[2],
 	}
 }

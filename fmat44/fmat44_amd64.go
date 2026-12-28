@@ -8,17 +8,23 @@ import (
 	"github.com/ahmedtd/vmath/fvec4"
 )
 
+// This file uses simd/archsimd rather than the portable simd package.  simd has
+// no horizontal add and no fixed 4-element vector, which makes it slower here
+// than the plain Go in fmat44_purego.go.
+//
+// The code below requires a CPU with AVX, and does not check for it.
+
 // MulMV computes a*b.  Each row of a occupies exactly one 128-bit SIMD lane,
 // so we load all four rows and b into registers, multiply row-wise, and use
 // two rounds of horizontal adds to reduce all four row.b dot products down to
 // a single result register, rather than reducing each row individually.
 func MulMV(a *T, b fvec4.T) fvec4.T {
-	bv := archsimd.LoadFloat32x4((*[4]float32)(&b))
+	bv := archsimd.LoadFloat32x4Array((*[4]float32)(&b))
 
-	row0 := archsimd.LoadFloat32x4((*[4]float32)(a[0:4]))
-	row1 := archsimd.LoadFloat32x4((*[4]float32)(a[4:8]))
-	row2 := archsimd.LoadFloat32x4((*[4]float32)(a[8:12]))
-	row3 := archsimd.LoadFloat32x4((*[4]float32)(a[12:16]))
+	row0 := archsimd.LoadFloat32x4Array((*[4]float32)(a[0:4]))
+	row1 := archsimd.LoadFloat32x4Array((*[4]float32)(a[4:8]))
+	row2 := archsimd.LoadFloat32x4Array((*[4]float32)(a[8:12]))
+	row3 := archsimd.LoadFloat32x4Array((*[4]float32)(a[12:16]))
 
 	p0 := row0.Mul(bv)
 	p1 := row1.Mul(bv)
@@ -26,33 +32,33 @@ func MulMV(a *T, b fvec4.T) fvec4.T {
 	p3 := row3.Mul(bv)
 
 	// lo01 = [p0[0]+p0[1], p0[2]+p0[3], p1[0]+p1[1], p1[2]+p1[3]]
-	lo01 := p0.AddPairs(p1)
+	lo01 := p0.ConcatAddPairs(p1)
 	// lo23 = [p2[0]+p2[1], p2[2]+p2[3], p3[0]+p3[1], p3[2]+p3[3]]
-	lo23 := p2.AddPairs(p3)
+	lo23 := p2.ConcatAddPairs(p3)
 	// result = [dot(row0, b), dot(row1, b), dot(row2, b), dot(row3, b)]
-	result := lo01.AddPairs(lo23)
+	result := lo01.ConcatAddPairs(lo23)
 
 	out := fvec4.T{}
-	result.Store((*[4]float32)(&out))
+	result.StoreArray((*[4]float32)(&out))
 	return out
 }
 
 // MulMV2 computes a*b and a*c, as MulMV does, but loading a's rows only once
 // for both products.
 func MulMV2(a *T, b, c fvec4.T) (fvec4.T, fvec4.T) {
-	bv := archsimd.LoadFloat32x4((*[4]float32)(&b))
-	cv := archsimd.LoadFloat32x4((*[4]float32)(&c))
+	bv := archsimd.LoadFloat32x4Array((*[4]float32)(&b))
+	cv := archsimd.LoadFloat32x4Array((*[4]float32)(&c))
 
-	row0 := archsimd.LoadFloat32x4((*[4]float32)(a[0:4]))
-	row1 := archsimd.LoadFloat32x4((*[4]float32)(a[4:8]))
-	row2 := archsimd.LoadFloat32x4((*[4]float32)(a[8:12]))
-	row3 := archsimd.LoadFloat32x4((*[4]float32)(a[12:16]))
+	row0 := archsimd.LoadFloat32x4Array((*[4]float32)(a[0:4]))
+	row1 := archsimd.LoadFloat32x4Array((*[4]float32)(a[4:8]))
+	row2 := archsimd.LoadFloat32x4Array((*[4]float32)(a[8:12]))
+	row3 := archsimd.LoadFloat32x4Array((*[4]float32)(a[12:16]))
 
-	resultB := row0.Mul(bv).AddPairs(row1.Mul(bv)).AddPairs(row2.Mul(bv).AddPairs(row3.Mul(bv)))
-	resultC := row0.Mul(cv).AddPairs(row1.Mul(cv)).AddPairs(row2.Mul(cv).AddPairs(row3.Mul(cv)))
+	resultB := row0.Mul(bv).ConcatAddPairs(row1.Mul(bv)).ConcatAddPairs(row2.Mul(bv).ConcatAddPairs(row3.Mul(bv)))
+	resultC := row0.Mul(cv).ConcatAddPairs(row1.Mul(cv)).ConcatAddPairs(row2.Mul(cv).ConcatAddPairs(row3.Mul(cv)))
 
 	outB, outC := fvec4.T{}, fvec4.T{}
-	resultB.Store((*[4]float32)(&outB))
-	resultC.Store((*[4]float32)(&outC))
+	resultB.StoreArray((*[4]float32)(&outB))
+	resultC.StoreArray((*[4]float32)(&outC))
 	return outB, outC
 }
