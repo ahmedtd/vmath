@@ -2,7 +2,7 @@
 
 package fmat44
 
-import "github.com/ahmedtd/gogames/lib/vmath/fvec4"
+import "github.com/ahmedtd/vmath/fvec4"
 
 func MulMV(a *T, b fvec4.T) fvec4.T {
 	return fvec4.T{

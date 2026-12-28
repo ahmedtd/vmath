@@ -1,7 +1,7 @@
 package fmat44
 
 import (
-	"github.com/ahmedtd/gogames/lib/vmath/fvec3"
+	"github.com/ahmedtd/vmath/fvec3"
 	"github.com/barnex/fmath"
 )
 

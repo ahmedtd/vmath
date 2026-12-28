@@ -1,6 +1,6 @@
 package faabox2
 
-import "github.com/ahmedtd/gogames/lib/vmath/fvec2"
+import "github.com/ahmedtd/vmath/fvec2"
 
 type T struct {
 	Lo fvec2.T

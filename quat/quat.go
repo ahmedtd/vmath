@@ -5,8 +5,8 @@ package quat
 import (
 	"math"
 
-	"github.com/ahmedtd/gogames/lib/vmath/mat33"
-	"github.com/ahmedtd/gogames/lib/vmath/vec3"
+	"github.com/ahmedtd/vmath/mat33"
+	"github.com/ahmedtd/vmath/vec3"
 )
 
 // T is a quaternion x i + y j + z k + w, stored {x, y, z, w}. Unit

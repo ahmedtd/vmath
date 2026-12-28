@@ -1,7 +1,7 @@
 package aabox2
 
 import (
-	"github.com/ahmedtd/gogames/lib/vmath/vec2"
+	"github.com/ahmedtd/vmath/vec2"
 )
 
 type T struct {

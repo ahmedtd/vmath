@@ -3,7 +3,7 @@ package mat22
 import (
 	"math"
 
-	"github.com/ahmedtd/gogames/lib/vmath/vec2"
+	"github.com/ahmedtd/vmath/vec2"
 )
 
 type T [4]float64

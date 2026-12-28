@@ -3,7 +3,7 @@ package mat33
 import (
 	"testing"
 
-	"github.com/ahmedtd/gogames/lib/vmath/vec3"
+	"github.com/ahmedtd/vmath/vec3"
 	"github.com/google/go-cmp/cmp"
 )
 

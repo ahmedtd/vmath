@@ -1,7 +1,7 @@
 package fmat33
 
 import (
-	"github.com/ahmedtd/gogames/lib/vmath/fvec2"
+	"github.com/ahmedtd/vmath/fvec2"
 
 	"github.com/barnex/fmath"
 )

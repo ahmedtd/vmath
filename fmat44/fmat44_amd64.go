@@ -5,7 +5,7 @@ package fmat44
 import (
 	"simd/archsimd"
 
-	"github.com/ahmedtd/gogames/lib/vmath/fvec4"
+	"github.com/ahmedtd/vmath/fvec4"
 )
 
 // MulMV computes a*b.  Each row of a occupies exactly one 128-bit SIMD lane,

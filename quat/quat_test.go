@@ -4,8 +4,8 @@ import (
 	"math"
 	"testing"
 
-	"github.com/ahmedtd/gogames/lib/vmath/mat33"
-	"github.com/ahmedtd/gogames/lib/vmath/vec3"
+	"github.com/ahmedtd/vmath/mat33"
+	"github.com/ahmedtd/vmath/vec3"
 )
 
 func near(a, b vec3.T) bool { return vec3.SubVV(a, b).Norm() < 1e-9 }

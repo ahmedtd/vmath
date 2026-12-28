@@ -2,7 +2,7 @@
 
 package fmat33
 
-import "github.com/ahmedtd/gogames/lib/vmath/fvec3"
+import "github.com/ahmedtd/vmath/fvec3"
 
 func MulMV(a T, b fvec3.T) fvec3.T {
 	return fvec3.T{
