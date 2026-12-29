@@ -1,8 +1,8 @@
 package fmat44
 
 import (
+	"github.com/ahmedtd/vmath/fmath"
 	"github.com/ahmedtd/vmath/fvec3"
-	"github.com/barnex/fmath"
 )
 
 type T [16]float32

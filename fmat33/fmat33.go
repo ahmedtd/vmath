@@ -4,7 +4,7 @@ import (
 	"github.com/ahmedtd/vmath/fvec2"
 	"github.com/ahmedtd/vmath/fvec3"
 
-	"github.com/barnex/fmath"
+	"github.com/ahmedtd/vmath/fmath"
 )
 
 type T [9]float32

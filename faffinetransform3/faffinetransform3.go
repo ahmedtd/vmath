@@ -5,7 +5,7 @@ import (
 	"github.com/ahmedtd/vmath/fmat44"
 	"github.com/ahmedtd/vmath/fvec3"
 
-	"github.com/barnex/fmath"
+	"github.com/ahmedtd/vmath/fmath"
 )
 
 type T struct {

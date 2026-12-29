@@ -3,7 +3,7 @@ package fvec4
 import (
 	"math/rand/v2"
 
-	"github.com/barnex/fmath"
+	"github.com/ahmedtd/vmath/fmath"
 )
 
 type T [4]float32
