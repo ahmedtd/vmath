@@ -11,8 +11,13 @@ func (v T) Norm() float64 {
 	return math.Sqrt(v[0]*v[0] + v[1]*v[1] + v[2]*v[2])
 }
 
+// Normalize returns v scaled to unit length, or v itself (the zero
+// vector) if it has none.
 func Normalize(v T) T {
 	l := v.Norm()
+	if l == 0 {
+		return v
+	}
 	return T{
 		v[0] / l,
 		v[1] / l,
